@@ -143,7 +143,7 @@ ImGui UI and runtime. Handles windowing, input, and rendering the editor interfa
 ## Build & Development
 
 ### Prerequisites
-- CMake 3.20+
+- CMake 3.31+ (the vendored `glaze` requires it)
 - C++20 compiler (GCC/Clang)
 - GTK3 development headers for the NFD file dialogs on Linux (e.g. `libgtk-3-dev`)
 - Dependencies are vendored in `external/` (mostly git submodules; `stb` is vendored directly)

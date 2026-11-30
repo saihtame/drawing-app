@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>MakeFileProj</Keyword>
+    <ProjectGuid>{A7B4E3D2-6C1F-4F8A-9E2B-3D5C7A9F1B6E}</ProjectGuid>
+    <RootNamespace>drawing_app</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <NMakeIncludeSearchPath>$(ProjectDir)src;$(ProjectDir)external\imgui;$(ProjectDir)external\imgui\backends;$(ProjectDir)external\sdl3\include;$(ProjectDir)external\glad\include;$(ProjectDir)external\glm;$(ProjectDir)external\stb;$(ProjectDir)external\miniz;$(ProjectDir)external\glaze\include;$(ProjectDir)external\uuid_v4;$(ProjectDir)external\nativefiledialog-extended\src\include;$(ProjectDir)build-vs\external\sdl3\include-revision;$(ProjectDir)build-vs\external\miniz</NMakeIncludeSearchPath>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <NMakeBuildCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)scripts\build-vs.ps1&quot; -Action Build -Configuration &quot;$(Configuration)&quot; -Platform &quot;$(Platform)&quot;</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)scripts\build-vs.ps1&quot; -Action Rebuild -Configuration &quot;$(Configuration)&quot; -Platform &quot;$(Platform)&quot;</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)scripts\build-vs.ps1&quot; -Action Clean -Configuration &quot;$(Configuration)&quot; -Platform &quot;$(Platform)&quot;</NMakeCleanCommandLine>
+    <NMakeOutput>$(ProjectDir)build-vs\bin\$(Configuration)\drawing_app.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;MINIZ_STATIC_DEFINE</NMakePreprocessorDefinitions>
+    <LocalDebuggerCommand>$(ProjectDir)build-vs\bin\$(Configuration)\drawing_app.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)build-vs\bin\$(Configuration)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <NMakeBuildCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)scripts\build-vs.ps1&quot; -Action Build -Configuration &quot;$(Configuration)&quot; -Platform &quot;$(Platform)&quot;</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)scripts\build-vs.ps1&quot; -Action Rebuild -Configuration &quot;$(Configuration)&quot; -Platform &quot;$(Platform)&quot;</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)scripts\build-vs.ps1&quot; -Action Clean -Configuration &quot;$(Configuration)&quot; -Platform &quot;$(Platform)&quot;</NMakeCleanCommandLine>
+    <NMakeOutput>$(ProjectDir)build-vs\bin\$(Configuration)\drawing_app.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;MINIZ_STATIC_DEFINE</NMakePreprocessorDefinitions>
+    <LocalDebuggerCommand>$(ProjectDir)build-vs\bin\$(Configuration)\drawing_app.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)build-vs\bin\$(Configuration)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup />
+  <ItemGroup>
+    <ClCompile Include="src\application\documents\document_service.cpp" />
+    <ClCompile Include="src\application\tools\toolbar.cpp" />
+    <ClCompile Include="src\domain\documents\canvas_layer.cpp" />
+    <ClCompile Include="src\domain\documents\document.cpp" />
+    <ClCompile Include="src\domain\tools\brush_tool.cpp" />
+    <ClCompile Include="src\domain\tools\stroke_tool.cpp" />
+    <ClCompile Include="src\infrastructure\canvas\gpu_canvas.cpp" />
+    <ClCompile Include="src\infrastructure\canvas\gpu_canvas_factory.cpp" />
+    <ClCompile Include="src\infrastructure\canvas\gpu_canvas_layer.cpp" />
+    <ClCompile Include="src\infrastructure\compute\brush_painter.cpp" />
+    <ClCompile Include="src\infrastructure\compute\texture_compositor.cpp" />
+    <ClCompile Include="src\infrastructure\io\document_file_serializer.cpp" />
+    <ClCompile Include="src\infrastructure\rendering\material.cpp" />
+    <ClCompile Include="src\infrastructure\rendering\plane.cpp" />
+    <ClCompile Include="src\infrastructure\rendering\shader.cpp" />
+    <ClCompile Include="src\infrastructure\rendering\shader_program.cpp" />
+    <ClCompile Include="src\infrastructure\rendering\texture.cpp" />
+    <ClCompile Include="src\infrastructure\tools\brush_tool.cpp" />
+    <ClCompile Include="src\infrastructure\tools\pan_tool.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\presentation\canvas_panels\canvas_panel.cpp" />
+    <ClCompile Include="src\presentation\canvas_panels\canvas_panel_service.cpp" />
+    <ClCompile Include="src\presentation\editor_runtime.cpp" />
+    <ClCompile Include="src\presentation\input\input_manager.cpp" />
+    <ClCompile Include="src\presentation\layers_panel.cpp" />
+    <ClCompile Include="src\presentation\menu_bar.cpp" />
+    <ClCompile Include="src\presentation\popups\new_file_popup.cpp" />
+    <ClCompile Include="src\presentation\popups\popup_manager.cpp" />
+    <ClCompile Include="src\presentation\toolbar\toolbar_panel.cpp" />
+    <ClCompile Include="src\presentation\ui.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\application\documents\document_serializer.hpp" />
+    <ClInclude Include="src\application\documents\document_service.hpp" />
+    <ClInclude Include="src\application\tools\toolbar.hpp" />
+    <ClInclude Include="src\domain\documents\canvas_factory.hpp" />
+    <ClInclude Include="src\domain\documents\canvas.hpp" />
+    <ClInclude Include="src\domain\documents\canvas_layer.hpp" />
+    <ClInclude Include="src\domain\documents\document.hpp" />
+    <ClInclude Include="src\domain\tools\brush_settings.hpp" />
+    <ClInclude Include="src\domain\tools\brush_tool.hpp" />
+    <ClInclude Include="src\domain\tools\stroke_tool.hpp" />
+    <ClInclude Include="src\domain\tools\tool.hpp" />
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas_factory.hpp" />
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas.hpp" />
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas_layer.hpp" />
+    <ClInclude Include="src\infrastructure\compute\brush_painter.hpp" />
+    <ClInclude Include="src\infrastructure\compute\texture_compositor.hpp" />
+    <ClInclude Include="src\infrastructure\io\document_file_serializer.hpp" />
+    <ClInclude Include="src\infrastructure\io\project_json_data.hpp" />
+    <ClInclude Include="src\infrastructure\rendering\material.hpp" />
+    <ClInclude Include="src\infrastructure\rendering\plane.hpp" />
+    <ClInclude Include="src\infrastructure\rendering\shader.hpp" />
+    <ClInclude Include="src\infrastructure\rendering\shader_program.hpp" />
+    <ClInclude Include="src\infrastructure\rendering\texture.hpp" />
+    <ClInclude Include="src\infrastructure\tools\brush_tool.hpp" />
+    <ClInclude Include="src\infrastructure\tools\pan_tool.hpp" />
+    <ClInclude Include="src\presentation\canvas_panels\canvas_panel.hpp" />
+    <ClInclude Include="src\presentation\canvas_panels\canvas_panel_service.hpp" />
+    <ClInclude Include="src\presentation\editor_runtime.hpp" />
+    <ClInclude Include="src\presentation\input\input_manager.hpp" />
+    <ClInclude Include="src\presentation\layers_panel.hpp" />
+    <ClInclude Include="src\presentation\menu_bar.hpp" />
+    <ClInclude Include="src\presentation\popups\new_file_popup.hpp" />
+    <ClInclude Include="src\presentation\popups\popup.hpp" />
+    <ClInclude Include="src\presentation\popups\popup_manager.hpp" />
+    <ClInclude Include="src\presentation\toolbar\toolbar_panel.hpp" />
+    <ClInclude Include="src\presentation\ui.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CMakeLists.txt" />
+    <None Include="scripts\build-vs.ps1" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

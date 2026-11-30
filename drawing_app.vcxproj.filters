@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src\application">
+      <UniqueIdentifier>{57D9278D-8914-551E-934B-AFE3FA518604}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\documents">
+      <UniqueIdentifier>{985C5890-61C9-551A-9194-274923FD3553}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\tools">
+      <UniqueIdentifier>{E071A77B-9A2A-5D33-8C7B-88EAA2B8352B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\domain">
+      <UniqueIdentifier>{FB457CCD-D6C1-550D-9027-E63DCFF9B0CF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\domain\documents">
+      <UniqueIdentifier>{5B17AF94-CB96-522A-B53E-92FEB9C93E5F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\domain\tools">
+      <UniqueIdentifier>{CC45123F-B283-552C-A3FF-643F73DF6731}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\infrastructure">
+      <UniqueIdentifier>{72C61EB7-8A7B-5906-BFB5-252C50A6A473}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\infrastructure\canvas">
+      <UniqueIdentifier>{F39D88BF-680D-5D91-A746-7A37C78B1215}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\infrastructure\compute">
+      <UniqueIdentifier>{9F46840F-A29B-5DBA-80D6-EAD5E20B30A3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\infrastructure\io">
+      <UniqueIdentifier>{A72439D9-3986-52E4-B9D5-C3DABD0A0706}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\infrastructure\rendering">
+      <UniqueIdentifier>{6440BC31-5EFF-517A-9936-C021FB50F5DE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\infrastructure\tools">
+      <UniqueIdentifier>{2965AABB-8D58-58A9-9F4B-5CC479D2D255}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\presentation">
+      <UniqueIdentifier>{CAC45A3B-B181-5D70-B325-06C9C1A397A6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\presentation\canvas_panels">
+      <UniqueIdentifier>{9F7AE062-721A-53E1-9382-211051D003C1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\presentation\input">
+      <UniqueIdentifier>{2283F0B0-4DFE-5476-B53C-8D646FEA0CDB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\presentation\popups">
+      <UniqueIdentifier>{946CAEC4-82E1-5164-B557-6F109727C9ED}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\presentation\toolbar">
+      <UniqueIdentifier>{E6867C46-F20C-5774-B722-F7E8724C5674}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\application\documents\document_service.cpp">
+      <Filter>src\application\documents</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\tools\toolbar.cpp">
+      <Filter>src\application\tools</Filter>
+    </ClCompile>
+    <ClCompile Include="src\domain\documents\canvas_layer.cpp">
+      <Filter>src\domain\documents</Filter>
+    </ClCompile>
+    <ClCompile Include="src\domain\documents\document.cpp">
+      <Filter>src\domain\documents</Filter>
+    </ClCompile>
+    <ClCompile Include="src\domain\tools\brush_tool.cpp">
+      <Filter>src\domain\tools</Filter>
+    </ClCompile>
+    <ClCompile Include="src\domain\tools\stroke_tool.cpp">
+      <Filter>src\domain\tools</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\canvas\gpu_canvas.cpp">
+      <Filter>src\infrastructure\canvas</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\canvas\gpu_canvas_factory.cpp">
+      <Filter>src\infrastructure\canvas</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\canvas\gpu_canvas_layer.cpp">
+      <Filter>src\infrastructure\canvas</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\compute\brush_painter.cpp">
+      <Filter>src\infrastructure\compute</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\compute\texture_compositor.cpp">
+      <Filter>src\infrastructure\compute</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\io\document_file_serializer.cpp">
+      <Filter>src\infrastructure\io</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\rendering\material.cpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\rendering\plane.cpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\rendering\shader.cpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\rendering\shader_program.cpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\rendering\texture.cpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\tools\brush_tool.cpp">
+      <Filter>src\infrastructure\tools</Filter>
+    </ClCompile>
+    <ClCompile Include="src\infrastructure\tools\pan_tool.cpp">
+      <Filter>src\infrastructure\tools</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\canvas_panels\canvas_panel.cpp">
+      <Filter>src\presentation\canvas_panels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\canvas_panels\canvas_panel_service.cpp">
+      <Filter>src\presentation\canvas_panels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\editor_runtime.cpp">
+      <Filter>src\presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\input\input_manager.cpp">
+      <Filter>src\presentation\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\layers_panel.cpp">
+      <Filter>src\presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\menu_bar.cpp">
+      <Filter>src\presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\popups\new_file_popup.cpp">
+      <Filter>src\presentation\popups</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\popups\popup_manager.cpp">
+      <Filter>src\presentation\popups</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\toolbar\toolbar_panel.cpp">
+      <Filter>src\presentation\toolbar</Filter>
+    </ClCompile>
+    <ClCompile Include="src\presentation\ui.cpp">
+      <Filter>src\presentation</Filter>
+    </ClCompile>
+    <ClInclude Include="src\application\documents\document_serializer.hpp">
+      <Filter>src\application\documents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\documents\document_service.hpp">
+      <Filter>src\application\documents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\tools\toolbar.hpp">
+      <Filter>src\application\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\documents\canvas_factory.hpp">
+      <Filter>src\domain\documents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\documents\canvas.hpp">
+      <Filter>src\domain\documents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\documents\canvas_layer.hpp">
+      <Filter>src\domain\documents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\documents\document.hpp">
+      <Filter>src\domain\documents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\tools\brush_settings.hpp">
+      <Filter>src\domain\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\tools\brush_tool.hpp">
+      <Filter>src\domain\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\tools\stroke_tool.hpp">
+      <Filter>src\domain\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\tools\tool.hpp">
+      <Filter>src\domain\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas_factory.hpp">
+      <Filter>src\infrastructure\canvas</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas.hpp">
+      <Filter>src\infrastructure\canvas</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas_layer.hpp">
+      <Filter>src\infrastructure\canvas</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\compute\brush_painter.hpp">
+      <Filter>src\infrastructure\compute</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\compute\texture_compositor.hpp">
+      <Filter>src\infrastructure\compute</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\io\document_file_serializer.hpp">
+      <Filter>src\infrastructure\io</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\io\project_json_data.hpp">
+      <Filter>src\infrastructure\io</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\rendering\material.hpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\rendering\plane.hpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\rendering\shader.hpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\rendering\shader_program.hpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\rendering\texture.hpp">
+      <Filter>src\infrastructure\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\tools\brush_tool.hpp">
+      <Filter>src\infrastructure\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="src\infrastructure\tools\pan_tool.hpp">
+      <Filter>src\infrastructure\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\canvas_panels\canvas_panel.hpp">
+      <Filter>src\presentation\canvas_panels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\canvas_panels\canvas_panel_service.hpp">
+      <Filter>src\presentation\canvas_panels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\editor_runtime.hpp">
+      <Filter>src\presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\input\input_manager.hpp">
+      <Filter>src\presentation\input</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\layers_panel.hpp">
+      <Filter>src\presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\menu_bar.hpp">
+      <Filter>src\presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\popups\new_file_popup.hpp">
+      <Filter>src\presentation\popups</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\popups\popup.hpp">
+      <Filter>src\presentation\popups</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\popups\popup_manager.hpp">
+      <Filter>src\presentation\popups</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\toolbar\toolbar_panel.hpp">
+      <Filter>src\presentation\toolbar</Filter>
+    </ClInclude>
+    <ClInclude Include="src\presentation\ui.hpp">
+      <Filter>src\presentation</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

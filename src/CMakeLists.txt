@@ -10,6 +10,12 @@ target_compile_definitions(drawing_app_config INTERFACE
 
 add_executable(${TARGET_NAME} main.cpp)
 
+# When the CMake-generated Visual Studio solution is used directly, debug from
+# the output directory so the relative shaders/ and assets/ paths resolve.
+set_property(TARGET ${TARGET_NAME} PROPERTY
+    VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:${TARGET_NAME}>"
+)
+
 add_subdirectory(domain)
 add_subdirectory(application)
 add_subdirectory(infrastructure)

@@ -16,7 +16,7 @@ A lightweight GPU-driven drawing application, built as a school project.
 
 ### Prerequisites
 
-- CMake 3.20+
+- CMake 3.31+ (the vendored `glaze` requires it)
 - C++20 compiler (the infrastructure target is built as C++23 because `glaze` requires it)
 - GTK3 development headers for the native file dialogs on Linux (e.g. `libgtk-3-dev`)
 - Dependencies live in `external/` as git submodules or vendored copies
@@ -29,11 +29,42 @@ cmake -B build -S . -DCMAKE_BUILD_TYPE=Debug
 cmake --build build -j
 ```
 
+### Building with Visual Studio (Windows)
+
+A Visual Studio 2022 solution is included. It drives the same CMake build, so
+Windows uses the native Windows SDK / OpenGL / file-dialog backends.
+
+1. Install Visual Studio 2022 with the **Desktop development with C++** workload
+   (this includes MSVC, the Windows SDK, and CMake).
+2. Initialise the submodules: `git submodule update --init --recursive`.
+3. Open `drawing-app.sln`.
+4. Select `Debug|x64` or `Release|x64`, then build with **Ctrl+Shift+B** or run
+   with **F5**.
+
+The project invokes `scripts/build-vs.ps1`, which configures CMake in
+`build-vs/` and builds:
+
+```text
+build-vs/bin/<Configuration>/drawing_app.exe
+```
+
+Shaders and assets are copied next to the executable by CMake, and the debugger
+uses that directory as its working directory so the app can find them.
+
+You can also run the script directly:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/build-vs.ps1 -Configuration Debug
+```
+
 ### Running
 
 ```bash
 ./build/bin/drawing_app
 ```
+
+On Windows, run `build-vs\bin\Debug\drawing_app.exe` (or press F5 in Visual
+Studio).
 
 ## Dependencies
 
