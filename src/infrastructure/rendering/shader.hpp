@@ -16,7 +16,7 @@ private:
     GLuint shader_id = 0;
 
 private:
-    inline std::string read_file(std::string path);
+    inline std::string read_file(const std::filesystem::path& path);
 };
 
 }

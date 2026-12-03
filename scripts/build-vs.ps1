@@ -131,7 +131,9 @@ $requiredFiles = @(
     'external\sdl3\CMakeLists.txt',
     'external\imgui\imgui.cpp',
     'external\glaze\CMakeLists.txt',
-    'external\miniz\CMakeLists.txt'
+    'external\miniz\CMakeLists.txt',
+    'external\nativefiledialog-extended\CMakeLists.txt',
+    'external\uuid_v4\CMakeLists.txt'
 )
 foreach ($requiredFile in $requiredFiles) {
     if (-not (Test-Path (Join-Path $root $requiredFile))) {

@@ -11,4 +11,5 @@ target_link_libraries(${DOMAIN_TARGET}
     PUBLIC
         drawing_app_config
         uuid_v4::uuid_v4
+        glm::glm
 )

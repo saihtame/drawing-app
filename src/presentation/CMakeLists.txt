@@ -15,13 +15,16 @@ target_include_directories(${PRESENTATION_TARGET} PUBLIC ${CMAKE_SOURCE_DIR}/src
 
 target_link_libraries(${PRESENTATION_TARGET}
     PRIVATE
-        SDL3::SDL3
         glad
         stb::image
-        imgui
         nfd
     PUBLIC
         ${APPLICATION_TARGET}
         drawing_app_config
+        # Public headers (editor_runtime.hpp, ui.hpp, canvas_panel.hpp,
+        # input_manager.hpp) include SDL3 and ImGui headers, so consumers of
+        # this library need their include directories too.
+        SDL3::SDL3
+        imgui
 )
 

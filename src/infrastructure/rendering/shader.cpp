@@ -37,7 +37,7 @@ GLuint Shader::get_id() {
     return shader_id;
 }
 
-inline std::string Shader::read_file(std::string path) {
+inline std::string Shader::read_file(const std::filesystem::path& path) {
     std::ifstream shader_file(path, std::ios::in | std::ios::binary);
     if (!shader_file.is_open()) {
         std::cerr << "Failed to open shader file: " << path << std::endl;

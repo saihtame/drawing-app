@@ -19,6 +19,16 @@ namespace Infrastructure::IO {
 namespace {
 
 /**
+ * @brief Converts a path to the UTF-8 byte string the C APIs expect.
+ * On Windows std::filesystem::path stores wchar_t, so path::c_str() cannot be
+ * passed to miniz or stb; both accept UTF-8 narrow strings there.
+ */
+std::string to_utf8(const std::filesystem::path& path) {
+    const std::u8string utf8 = path.u8string();
+    return {reinterpret_cast<const char*>(utf8.data()), utf8.size()};
+}
+
+/**
  * @brief Copies an archive entry into memory.
  * Returns an empty buffer when the entry is missing or cannot be extracted.
  */
@@ -44,8 +54,9 @@ std::shared_ptr<Domain::Documents::Document> DocumentFileSerializer::load_docume
     std::cout << "Loading document from path " << path << std::endl;
 
     // Open project file
+    const std::string utf8_path = to_utf8(path);
     mz_zip_archive project_file{};
-    if (!mz_zip_reader_init_file(&project_file, path.c_str(), 0)) {
+    if (!mz_zip_reader_init_file(&project_file, utf8_path.c_str(), 0)) {
         std::cerr << "Could not open project file " << path << ": "
                   << mz_zip_get_error_string(mz_zip_get_last_error(&project_file))
                   << std::endl;
@@ -155,7 +166,8 @@ void DocumentFileSerializer::export_png(std::filesystem::path path, Domain::Docu
     }
 
     // Encode and write the PNG
-    if (!stbi_write_png(path.c_str(),
+    const std::string utf8_path = to_utf8(path);
+    if (!stbi_write_png(utf8_path.c_str(),
                         static_cast<int>(canvas_size.x),
                         static_cast<int>(canvas_size.y),
                         4, pixels.data(),
@@ -177,8 +189,9 @@ void DocumentFileSerializer::save_document(std::filesystem::path path, Domain::D
     json_data.size_height= canvas_size.y;
 
     // Create project file
+    const std::string utf8_path = to_utf8(path);
     mz_zip_archive project_file{};
-    if (!mz_zip_writer_init_file(&project_file, path.c_str(), 0)) {
+    if (!mz_zip_writer_init_file(&project_file, utf8_path.c_str(), 0)) {
         std::cerr << "Could not create project file " << path << ": "
                   << mz_zip_get_error_string(mz_zip_get_last_error(&project_file))
                   << std::endl;
