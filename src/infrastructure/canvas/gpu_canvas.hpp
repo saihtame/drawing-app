@@ -22,6 +22,13 @@ public: // Ctors
 public: // Render
     void render(glm::vec2 position) override;
     std::vector<std::uint8_t> read_composited_pixels() override;
+    /**
+     * @brief Composites all visible layers into the canvas texture.
+     *
+     * Public so profiling tools and future exporters can measure the
+     * composition step separately from drawing it to the screen.
+     */
+    void composite();
 public: // Layer management
     [[nodiscard]] int get_layer_count() const noexcept override;
     [[nodiscard]] std::weak_ptr<Domain::Documents::CanvasLayer> get_layer(int ind) const override;

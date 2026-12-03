@@ -23,6 +23,17 @@ find_package(OpenGL REQUIRED)
 
 set(SDL_SHARED OFF CACHE BOOL "Build a shared version of the library" FORCE)
 set(SDL_STATIC ON CACHE BOOL "Build a static version of the library" FORCE)
+
+# SDL3's check_symbol_exists() reports a false positive for
+# posix_spawn_file_actions_addchdir on current glibc: the header only declares
+# the _np variant, and the non-_np symbol is not exported. The main app does not
+# spawn processes with a custom working directory, so disabling the feature is
+# safe and keeps the static SDL build reproducible.
+if(UNIX AND NOT APPLE)
+    set(HAVE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR 0 CACHE INTERNAL
+        "Disable SDL's false-positive addchdir check on glibc")
+endif()
+
 add_subdirectory(external/sdl3 EXCLUDE_FROM_ALL)
 
 add_subdirectory(external/glad)

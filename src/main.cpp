@@ -4,6 +4,7 @@
 #include "infrastructure/io/document_file_serializer.hpp"
 #include "infrastructure/tools/brush_tool.hpp"
 #include "infrastructure/tools/pan_tool.hpp"
+#include "infrastructure/rendering/material.hpp"
 #include "presentation/editor_runtime.hpp"
 
 
@@ -25,5 +26,7 @@ int main() {
     Presentation::EditorRuntime runtime(doc_service, toolbar);
 
     /* Run */
-    return runtime.run();
+    const int result = runtime.run();
+    Infrastructure::Rendering::Material::shutdown();
+    return result;
 }

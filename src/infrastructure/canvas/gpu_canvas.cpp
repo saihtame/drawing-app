@@ -47,6 +47,10 @@ void GpuCanvas::composite_layers() {
     compositor.composit(size, texture, layer_tex_ids);
 }
 
+void GpuCanvas::composite() {
+    composite_layers();
+}
+
 std::vector<std::uint8_t> GpuCanvas::read_composited_pixels() {
     // Recomposit so a visibility change right before exporting is reflected
     composite_layers();

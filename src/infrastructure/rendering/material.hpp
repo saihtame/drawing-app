@@ -20,6 +20,8 @@ public: // Getters and setters
     glm::vec2 get_size() const { return size; }
     void set_zoom(float value);
     float get_zoom() const { return zoom; }
+    /** Releases the shared canvas shader program before the GL context dies. */
+    static void shutdown();
 
 private:
     glm::quat orientation = glm::identity<glm::quat>();

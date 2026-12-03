@@ -20,6 +20,7 @@ add_subdirectory(domain)
 add_subdirectory(application)
 add_subdirectory(infrastructure)
 add_subdirectory(presentation)
+add_subdirectory(benchmark)
 
 # Link libraries to executable
 target_link_libraries(${TARGET_NAME} PRIVATE

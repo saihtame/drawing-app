@@ -66,6 +66,34 @@ powershell -ExecutionPolicy Bypass -File scripts/build-vs.ps1 -Configuration Deb
 On Windows, run `build-vs\bin\Debug\drawing_app.exe` (or press F5 in Visual
 Studio).
 
+## Benchmark
+
+`drawing_app_benchmark` is a separate executable that measures the GPU path
+without the editor UI. It creates a hidden OpenGL window, builds synthetic
+documents at 1080p and 4K, and writes one row per test to CSV.
+
+```bash
+./build/bin/drawing_app_benchmark \
+    --frames 300 \
+    --warmup 10 \
+    --export-frames 30 \
+    --output benchmark_results.csv
+```
+
+On Windows, the executable is
+`build-vs\bin\<Configuration>\drawing_app_benchmark.exe`.
+
+The suite covers brush dispatch, layer compositing at 1/5/10 layers and
+1080p/4K, readback + PNG export, and a full canvas frame with swap. Use
+`--skip-brush`, `--skip-composite`, `--skip-export` or `--skip-frame` for a
+shorter run. The CSV contains average, p95, min and max for GPU and CPU time,
+plus the renderer and OpenGL version.
+
+GPU tests use `GL_TIMESTAMP` queries. On some Mesa drivers compute work is
+under-reported unless it is finished before the closing query, so the tool
+calls `glFinish()` before ending the timer. This makes the numbers accurate at
+the cost of one synchronization per sample.
+
 ## Dependencies
 
 | Dependency | Purpose |

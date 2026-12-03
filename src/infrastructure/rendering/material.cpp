@@ -54,6 +54,10 @@ void Material::set_size(glm::vec2 value) {
     update_scale();
 }
 
+void Material::shutdown() {
+    shader_program.reset();
+}
+
 void Material::set_zoom(float value) {
     zoom = value;
     update_scale();
