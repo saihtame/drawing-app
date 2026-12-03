@@ -27,7 +27,7 @@ private: // Data
 private: // Constants
     ImVec2 icon_size = {64, 64};
     std::unordered_map<Domain::Tools::ToolType, std::string> tool_icon_paths = {
-        {Domain::Tools::TOOL_TYPE_PAN, "assets/icons/brush.png"},
+        {Domain::Tools::TOOL_TYPE_PAN, "assets/icons/pan.png"},
         {Domain::Tools::TOOL_TYPE_BRUSH, "assets/icons/brush.png"},
     };
 
