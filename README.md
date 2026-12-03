@@ -81,6 +81,9 @@ Studio).
 | uuid_v4 | UUID generation |
 | GTK3 (system) | Linux backend for nativefiledialog-extended |
 
+Third-party copyright and license notices are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Architecture
 
 The project follows Clean Architecture, using ports and adapters between layers:
