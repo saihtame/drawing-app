@@ -48,8 +48,12 @@ The project invokes `scripts/build-vs.ps1`, which configures CMake in
 build-vs/bin/<Configuration>/drawing_app.exe
 ```
 
-Shaders and assets are copied next to the executable by CMake, and the debugger
-uses that directory as its working directory so the app can find them.
+The included project lists the application and benchmark sources, shaders,
+assets and build scripts in Solution Explorer so they can be browsed and
+edited directly. Shaders and assets are copied next to the executable by
+CMake, and the debugger uses that directory as its working directory so the
+app can find them. Pressing **F5** builds (if needed) and launches
+`drawing_app.exe` under the debugger.
 
 You can also run the script directly:
 

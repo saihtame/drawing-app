@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="assets">
+      <UniqueIdentifier>{0F8355DD-78DC-5EBF-A84B-18B114327D62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\icons">
+      <UniqueIdentifier>{5FB69C13-B03D-5412-A24E-BA2E947F4EE9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cmake">
+      <UniqueIdentifier>{B6C83DBE-5425-5EE0-AA89-62A2E29782C3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="docs">
+      <UniqueIdentifier>{C048921D-F4A7-54A7-B2C9-D97395D4D884}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scripts">
+      <UniqueIdentifier>{5EFC4192-2660-5771-A7BA-2F54B29F0B3E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shaders">
+      <UniqueIdentifier>{00215E68-C325-591B-85E3-919CB518FDFA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shaders\compute">
+      <UniqueIdentifier>{E31FD60C-1BA6-5240-94E7-C439141D6DCC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shaders\visual">
+      <UniqueIdentifier>{8D621AF4-AFD7-58DC-908B-67E8A0DD9F69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{5050BA6A-47F9-5169-961F-DFA4A3868D18}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\application">
       <UniqueIdentifier>{57D9278D-8914-551E-934B-AFE3FA518604}</UniqueIdentifier>
     </Filter>
@@ -9,6 +36,9 @@
     </Filter>
     <Filter Include="src\application\tools">
       <UniqueIdentifier>{E071A77B-9A2A-5D33-8C7B-88EAA2B8352B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\benchmark">
+      <UniqueIdentifier>{66F4A9B5-91F5-58B9-B175-45A8A2C1A62E}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\domain">
       <UniqueIdentifier>{FB457CCD-D6C1-550D-9027-E63DCFF9B0CF}</UniqueIdentifier>
@@ -59,6 +89,15 @@
     </ClCompile>
     <ClCompile Include="src\application\tools\toolbar.cpp">
       <Filter>src\application\tools</Filter>
+    </ClCompile>
+    <ClCompile Include="src\benchmark\benchmark_runner.cpp">
+      <Filter>src\benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="src\benchmark\gpu_timer.cpp">
+      <Filter>src\benchmark</Filter>
+    </ClCompile>
+    <ClCompile Include="src\benchmark\main.cpp">
+      <Filter>src\benchmark</Filter>
     </ClCompile>
     <ClCompile Include="src\domain\documents\canvas_layer.cpp">
       <Filter>src\domain\documents</Filter>
@@ -144,6 +183,8 @@
     <ClCompile Include="src\presentation\ui.cpp">
       <Filter>src\presentation</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="src\application\documents\document_serializer.hpp">
       <Filter>src\application\documents</Filter>
     </ClInclude>
@@ -153,10 +194,19 @@
     <ClInclude Include="src\application\tools\toolbar.hpp">
       <Filter>src\application\tools</Filter>
     </ClInclude>
-    <ClInclude Include="src\domain\documents\canvas_factory.hpp">
-      <Filter>src\domain\documents</Filter>
+    <ClInclude Include="src\benchmark\benchmark_config.hpp">
+      <Filter>src\benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="src\benchmark\benchmark_runner.hpp">
+      <Filter>src\benchmark</Filter>
+    </ClInclude>
+    <ClInclude Include="src\benchmark\gpu_timer.hpp">
+      <Filter>src\benchmark</Filter>
     </ClInclude>
     <ClInclude Include="src\domain\documents\canvas.hpp">
+      <Filter>src\domain\documents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain\documents\canvas_factory.hpp">
       <Filter>src\domain\documents</Filter>
     </ClInclude>
     <ClInclude Include="src\domain\documents\canvas_layer.hpp">
@@ -177,10 +227,10 @@
     <ClInclude Include="src\domain\tools\tool.hpp">
       <Filter>src\domain\tools</Filter>
     </ClInclude>
-    <ClInclude Include="src\infrastructure\canvas\gpu_canvas_factory.hpp">
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas.hpp">
       <Filter>src\infrastructure\canvas</Filter>
     </ClInclude>
-    <ClInclude Include="src\infrastructure\canvas\gpu_canvas.hpp">
+    <ClInclude Include="src\infrastructure\canvas\gpu_canvas_factory.hpp">
       <Filter>src\infrastructure\canvas</Filter>
     </ClInclude>
     <ClInclude Include="src\infrastructure\canvas\gpu_canvas_layer.hpp">
@@ -252,5 +302,41 @@
     <ClInclude Include="src\presentation\ui.hpp">
       <Filter>src\presentation</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CMakeLists.txt" />
+    <None Include="README.md">
+      <Filter>docs</Filter>
+    </None>
+    <None Include="THIRD_PARTY_NOTICES.md">
+      <Filter>docs</Filter>
+    </None>
+    <None Include="agents.md">
+      <Filter>docs</Filter>
+    </None>
+    <None Include="scripts\build-vs.ps1">
+      <Filter>scripts</Filter>
+    </None>
+    <None Include="cmake\imgui.cmake">
+      <Filter>cmake</Filter>
+    </None>
+    <None Include="shaders\compute\brush_painter.comp">
+      <Filter>shaders\compute</Filter>
+    </None>
+    <None Include="shaders\compute\texture_compositor.comp">
+      <Filter>shaders\compute</Filter>
+    </None>
+    <None Include="shaders\visual\canvas.frag">
+      <Filter>shaders\visual</Filter>
+    </None>
+    <None Include="shaders\visual\canvas.vert">
+      <Filter>shaders\visual</Filter>
+    </None>
+    <None Include="assets\icons\brush.png">
+      <Filter>assets\icons</Filter>
+    </None>
+    <None Include="asset_projects\brush.xcf">
+      <Filter>assets</Filter>
+    </None>
   </ItemGroup>
 </Project>
